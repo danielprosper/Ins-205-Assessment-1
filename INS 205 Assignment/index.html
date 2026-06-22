@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ositadinma Daniel Prosper - INS205 Assessment</title>
+
+    <style>
+        /* General page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        /* Main page heading */
+        h1 {
+            text-align: center;
+            color: #660058;
+            font-size: 36px;
+            border-bottom: 2px solid #660058;
+            padding-bottom: 10px;
+        }
+
+        /* Section styling */
+        section {
+            background-color: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #005599;
+        }
+
+        /* Email button styling */
+        #send-btn {
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #send-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Heading -->
+    <h1>Ositadinma Daniel Prosper - INS205 Assessment</h1>
+
+    <!-- Personal Information Section -->
+    <section>
+        <h2>About Me</h2>
+
+        <p><strong>Full Name:</strong> Ositadinma Daniel Prosper</p>
+        <p><strong>Department:</strong> Computer Science</p>
+        <p><strong>Matriculation Number:</strong> UJ/2024/NS/0515</p>
+        <p><strong>Level:</strong> 200 Level</p>
+
+        <p>
+            I am a 200-level Computer Science student at the University of Jos.
+            I am passionate about technology, software development, and learning
+            how computer systems solve real-world problems. I enjoy exploring
+            programming languages, web development, and information systems.
+        </p>
+    </section>
+
+    <!-- Course Information Section -->
+    <section>
+        <h2>About This Page</h2>
+
+        <p>
+            This webpage was created as part of the INS205 assessment. The aim
+            of the assessment is to demonstrate a basic understanding of HTML5
+            and CSS by developing a simple static web application.
+        </p>
+
+        <p>
+            The page contains personal information, course-related details,
+            and a contact button that allows visitors to send an email directly
+            to my University of Jos email address.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section>
+        <h2>Contact Me</h2>
+
+        <p>
+            Click the button below to contact me through my University of Jos email.
+        </p>
+
+        <a href="mailto:2024ns0515@unijos.edu.ng">
+            <button id="send-btn">Send Email</button>
+        </a>
+    </section>
+
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0515";
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+
+</body>
+</html>
